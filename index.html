@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Portfolio | Your Name</title>
+  <title>Rohith M | Portfolio</title>
   <link rel="stylesheet" href="style.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
   <!-- EmailJS SDK — powers the contact form -->
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
@@ -19,6 +19,7 @@
   <!-- Loader -->
   <div class="loader" id="loader">
     <div class="loader-inner">
+      <span class="loader-mark">mR</span>
       <span class="loader-text">Loading</span>
       <div class="loader-bar"><div class="loader-fill" id="loader-fill"></div></div>
     </div>
@@ -51,14 +52,15 @@
       <div class="orb orb-2"></div>
       <div class="orb orb-3"></div>
       <div class="grid-overlay"></div>
+      <div class="grain"></div>
     </div>
     <div class="hero-content">
-      <p class="hero-greeting anim-hero">Hello,World</p>
+      <p class="hero-greeting anim-hero">Hello, World</p>
       <h1 class="hero-name anim-hero">
         <span class="name-line accent-text">Rohith M</span>
       </h1>
       <div class="hero-role anim-hero">
-        <span class="role-prefix">I am a </span>
+        <span class="role-prefix">I am a&nbsp;</span>
         <span class="typed-text" id="typed"></span>
         <span class="cursor-blink">|</span>
       </div>
@@ -73,6 +75,13 @@
         <a href="https://www.instagram.com/__rohith_07____?igsh=MWp4MzIxdHp3ZTNucg==" class="social-icon" title="Instagram" target="_blank" rel="noopener"><i class="fab fa-instagram"></i></a>
       </div>
     </div>
+    <div class="hero-seal" aria-hidden="true">
+      <svg viewBox="0 0 120 120" class="seal-ring">
+        <defs><path id="sealCircle" d="M 60,60 m -46,0 a 46,46 0 1,1 92,0 a 46,46 0 1,1 -92,0"/></defs>
+        <text><textPath href="#sealCircle" startOffset="0%">FULL STACK DEVELOPER • CHENNAI, INDIA • </textPath></text>
+      </svg>
+      <span class="seal-center"><i class="fas fa-arrow-up-right"></i></span>
+    </div>
     <div class="hero-scroll-hint">
       <span>Scroll Down</span>
       <div class="scroll-line"></div>
@@ -83,40 +92,26 @@
   <section class="section" id="about">
     <div class="container">
       <div class="section-header reveal-up">
-        <span class="section-tag">01 — About</span>
+        <span class="section-tag">About</span>
         <h2 class="section-title">Who I <span class="accent-text">Am</span></h2>
       </div>
       <div class="about-grid">
 
-        <!-- Left: photo + stats -->
+        <!-- Left: photo -->
         <div class="about-image-wrap reveal-left">
           <div class="about-img-frame">
             <div class="about-img-placeholder">
-            <img src ="photo.jpeg" alt="profile photo" class="about-img">
+              <img src="photo.jpeg" alt="Rohith M profile photo" class="about-img">
             </div>
             <div class="img-deco-1"></div>
             <div class="img-deco-2"></div>
-          </div>
-          <div class="about-stats">
-            <div class="stat-card">
-              <span class="stat-num" data-target="5">0</span><span class="stat-plus">+</span>
-              <p>Projects</p>
-            </div>
-            <div class="stat-card">
-              <span class="stat-num" data-target="3">0</span><span class="stat-plus">+</span>
-              <p>Certifications</p>
-            </div>
-            <div class="stat-card">
-              <span class="stat-num" data-target="0">0</span><span class="stat-plus">+</span>
-              <p>Years Exp.</p>
-            </div>
           </div>
         </div>
 
         <!-- Right: text + info + resume button -->
         <div class="about-text reveal-right">
           <h3 class="about-subtitle">A passionate developer &amp; lifelong learner</h3>
-          <p class="about-para">Hi! I'm <strong>Rohith.M</strong>, a dedicated software developer with a passion for building beautiful, functional, and user-friendly applications. I love turning complex problems into simple, elegant solutions.</p>
+          <p class="about-para">Hi! I'm <strong>Rohith&nbsp;M</strong>, a dedicated software developer with a passion for building beautiful, functional, and user-friendly applications. I love turning complex problems into simple, elegant solutions.</p>
           <p class="about-para">When I'm not coding, you'll find me on the sports field, exploring new technologies, or working on creative side projects. I believe in continuous learning and pushing boundaries every single day.</p>
 
           <div class="about-info-grid">
@@ -126,19 +121,19 @@
             </div>
             <div class="info-item">
               <span class="info-label"><i class="fas fa-map-marker-alt"></i> Location</span>
-              <span class="info-val">Chennai,India</span>
+              <span class="info-val">Chennai, India</span>
             </div>
             <div class="info-item">
               <span class="info-label"><i class="fas fa-envelope"></i> Email</span>
-              <span class="info-val">rohithmurugan08062006@email.com</span>
+              <span class="info-val">rohithmurugan08062006@gmail.com</span>
             </div>
             <div class="info-item">
               <span class="info-label"><i class="fas fa-phone"></i> Phone</span>
               <span class="info-val">+91 9342159506</span>
             </div>
             <div class="info-item">
-              <span class="info-label"><i class="fas fa-graduation-cap"></i> Degree/branch</span>
-              <span class="info-val">B.Tech - IT ( Honors ) </span>
+              <span class="info-label"><i class="fas fa-graduation-cap"></i> Degree / Branch</span>
+              <span class="info-val">B.Tech - IT (Honors)</span>
             </div>
             <div class="info-item">
               <span class="info-label"><i class="fas fa-briefcase"></i> Status</span>
@@ -146,15 +141,6 @@
             </div>
           </div>
 
-          <!--
-            ╔══════════════════════════════════════════════════════════╗
-            ║  RESUME DOWNLOAD BUTTON                                  ║
-            ║  Place your resume PDF as  resume.pdf  in the same      ║
-            ║  folder as index.html.  The download attribute triggers  ║
-            ║  a browser download; the JS guard shows a toast if the  ║
-            ║  file is missing so you get a clear error message.      ║
-            ╚══════════════════════════════════════════════════════════╝
-          -->
           <a href="resume.pdf"
              download="rohith_Resume.pdf"
              class="btn btn-primary mt-2"
@@ -171,7 +157,7 @@
   <section class="section section-alt" id="education">
     <div class="container">
       <div class="section-header reveal-up">
-        <span class="section-tag">02 — Education</span>
+        <span class="section-tag">Education</span>
         <h2 class="section-title">My <span class="accent-text">Journey</span></h2>
       </div>
       <div class="timeline">
@@ -183,11 +169,11 @@
               <div class="tl-icon"><i class="fas fa-university"></i></div>
               <div>
                 <span class="tl-year">2023 – 2027</span>
-                <h3 class="tl-title">B.Tech / Infromation Technology</h3>
+                <h3 class="tl-title">B.Tech, Information Technology</h3>
               </div>
             </div>
-            <p class="tl-institution"><i class="fas fa-building"></i> Anna University / Agni College Of Technology</p>
-            <p class="tl-desc">Specialized in infromation &amp; tech releted. Gained strong fundamentals in data structures, algorithms, web development, and software engineering practices.</p>
+            <p class="tl-institution"><i class="fas fa-building"></i> Anna University / Agni College of Technology</p>
+            <p class="tl-desc">Specialized in information technology, with strong fundamentals in data structures, algorithms, web development, and software engineering practices.</p>
             <span class="tl-badge">CGPA: 8.24 / 10</span>
           </div>
         </div>
@@ -202,8 +188,8 @@
                 <h3 class="tl-title">Intermediate (12th Grade)</h3>
               </div>
             </div>
-            <p class="tl-institution"><i class="fas fa-building"></i>Montfort Matric Hr. Sec. School</p>
-            <p class="tl-desc">Completed intermediate education with MPC (Mathematics, Physics, Chemistry) stream with distinction.</p>
+            <p class="tl-institution"><i class="fas fa-building"></i> Montfort Matric Hr. Sec. School</p>
+            <p class="tl-desc">Completed intermediate education in the MPC (Mathematics, Physics, Chemistry) stream with distinction.</p>
             <span class="tl-badge">Score: 75%</span>
           </div>
         </div>
@@ -218,9 +204,9 @@
                 <h3 class="tl-title">Secondary Education (10th Grade)</h3>
               </div>
             </div>
-            <p class="tl-institution"><i class="fas fa-building"></i>Montfort Matric Hr. Sec. School</p>
+            <p class="tl-institution"><i class="fas fa-building"></i> Montfort Matric Hr. Sec. School</p>
             <p class="tl-desc">Completed secondary education with excellent academic performance and active participation in extracurriculars.</p>
-            <span class="tl-badge">score: 100%</span>
+            <span class="tl-badge">Score: 100%</span>
           </div>
         </div>
 
@@ -229,17 +215,10 @@
   </section>
 
   <!-- ═══════════════ CERTIFICATES ═══════════════ -->
-  <!--
-    HOW TO ADD YOUR CERTIFICATE LINKS:
-    Replace the href="#" in each <a class="cert-link"> with your actual
-    certificate URL (e.g. Coursera, LinkedIn, Credly, etc.)
-    Example: href="https://www.coursera.org/verify/XXXXXXXXXX"
-    These open in a new tab so the visitor stays on your portfolio.
-  -->
   <section class="section" id="certificates">
     <div class="container">
       <div class="section-header reveal-up">
-        <span class="section-tag">03 — Certificates</span>
+        <span class="section-tag">Certificates</span>
         <h2 class="section-title">My <span class="accent-text">Credentials</span></h2>
       </div>
       <div class="cert-grid">
@@ -247,39 +226,28 @@
         <div class="cert-card reveal-up" style="--delay:0.3s">
           <div class="cert-ribbon">Verified</div>
           <div class="cert-logo"><i class="fab fa-java"></i></div>
-          <h3 class="cert-name">Full stack development</h3>
-          <p class="cert-issuer">greatstack</p>
+          <h3 class="cert-name">Full Stack Development</h3>
+          <p class="cert-issuer">GreatStack</p>
           <p class="cert-date"><i class="fas fa-calendar-check"></i> Apr 2026</p>
-           <a href="certificate/greatstack.pdf" class="project-link" title="Live Demo" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i></a>
-          </div>
-
-        <div class="cert-card reveal-up" style="--delay:0s">
-          <div class="cert-ribbon">Verified</div>
-          <div class="cert-logo"><i class="fab fa-aws"></i></div>
-          <h3 class="cert-name">Solutions architecture simulation</h3>
-          <p class="cert-issuer">Amazon Web Services</p>
-          <p class="cert-date"><i class="fas fa-calendar-check"></i> July 2025</p>
-           <a href="certificate/aws.pdf" class="project-link" title="Live Demo" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i></a>
-          </div>
-
+          <a href="certificate/greatstack.pdf" class="cert-link" title="View certificate" target="_blank" rel="noopener">View certificate <i class="fas fa-arrow-right"></i></a>
+        </div>
 
         <div class="cert-card reveal-up" style="--delay:0.2s">
           <div class="cert-ribbon">Verified</div>
           <div class="cert-logo"><i class="fab fa-python"></i></div>
-          <h3 class="cert-name">Internship - Python Technology</h3>
-          <p class="cert-issuer">DLK technologies</p>
+          <h3 class="cert-name">Internship — Python Technology</h3>
+          <p class="cert-issuer">DLK Technologies</p>
           <p class="cert-date"><i class="fas fa-calendar-check"></i> Feb 2024</p>
-          <a href="certificate/DLK.pdf" class="project-link" title="Live Demo" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i></a>
+          <a href="certificate/DLK.pdf" class="cert-link" title="View certificate" target="_blank" rel="noopener">View certificate <i class="fas fa-arrow-right"></i></a>
         </div>
 
         <div class="cert-card reveal-up" style="--delay:0.3s">
           <div class="cert-ribbon">Verified</div>
           <div class="cert-logo"><i class="fab fa-google"></i></div>
-          <h3 class="cert-name">Network security</h3>
-          <p class="cert-issuer">great learning</p>
+          <h3 class="cert-name">Network Security</h3>
+          <p class="cert-issuer">Great Learning</p>
           <p class="cert-date"><i class="fas fa-calendar-check"></i> Oct 2023</p>
-          <a href="certificate/greatlearning.pdf" class="project-link" title="Live Demo" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i></a>
-        
+          <a href="certificate/greatlearning.pdf" class="cert-link" title="View certificate" target="_blank" rel="noopener">View certificate <i class="fas fa-arrow-right"></i></a>
         </div>
       </div>
     </div>
@@ -289,7 +257,7 @@
   <section class="section section-alt" id="skills">
     <div class="container">
       <div class="section-header reveal-up">
-        <span class="section-tag">04 — Skills</span>
+        <span class="section-tag">Skills</span>
         <h2 class="section-title">What I <span class="accent-text">Know</span></h2>
       </div>
       <div class="skills-wrapper">
@@ -317,7 +285,6 @@
               <div class="skill-bar-label"><span>SQL / MySQL</span><span>85%</span></div>
               <div class="skill-bar-track"><div class="skill-bar-fill" data-width="85"></div></div>
             </div>
-           
           </div>
         </div>
 
@@ -327,9 +294,9 @@
             <span class="tech-tag"><i class="fab fa-git-alt"></i> Git</span>
             <span class="tech-tag"><i class="fab fa-github"></i> GitHub</span>
             <span class="tech-tag"><i class="fab fa-figma"></i> Figma</span>
-            <span class="tech-tag"><i class="fab fa-canadian-maple-leaf"></i> canva</span>
-            <span class="tech-tag"><i class="fas fa-table"></i> Msqlworkbech</span>
-            <span class="tech-tag"><i class="fas fa-brain"></i> clade</span>
+            <span class="tech-tag"><i class="fas fa-palette"></i> Canva</span>
+            <span class="tech-tag"><i class="fas fa-table"></i> MySQL Workbench</span>
+            <span class="tech-tag"><i class="fas fa-robot"></i> Claude</span>
             <span class="tech-tag"><i class="fas fa-terminal"></i> VS Code</span>
           </div>
 
@@ -352,16 +319,16 @@
   <section class="section" id="projects">
     <div class="container">
       <div class="section-header reveal-up">
-        <span class="section-tag">05 — Projects</span>
+        <span class="section-tag">Projects</span>
         <h2 class="section-title">What I've <span class="accent-text">Built</span></h2>
       </div>
 
       <div class="filter-tabs reveal-up">
         <button class="filter-btn active" data-filter="all">All</button>
         <button class="filter-btn" data-filter="web">Web</button>
-        <button class="filter-btn" data-filter="sql">sql</button>
-        <button class="filter-btn" data-filter="designs">designs</button>
-        </div>
+        <button class="filter-btn" data-filter="sql">SQL</button>
+        <button class="filter-btn" data-filter="designs">Designs</button>
+      </div>
 
       <div class="projects-grid">
 
@@ -375,8 +342,8 @@
           </div>
           <div class="project-info">
             <div class="project-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
-            <h3 class="project-title">Med Remainder App</h3>
-            <p class="project-desc">I Built a responsive medication reminder web app for elderly users to track tablet schedules and dosage timings.</p>
+            <h3 class="project-title">Med Reminder App</h3>
+            <p class="project-desc">A responsive medication reminder web app for elderly users to track tablet schedules and dosage timings.</p>
           </div>
         </div>
 
@@ -389,27 +356,27 @@
             </div>
           </div>
           <div class="project-info">
-            <div class="project-tags"><span>sql</span><span>mysqlworkbench</span><span>XAMMP</span></div>
-            <h3 class="project-title">Flight delay tracker - SQL </h3>
-            <p class="project-desc"> Designed and implemented a relational database system in MySQL Workbench to track and analyze flight delay patterns across multiple airlines and airports.</p>
+            <div class="project-tags"><span>SQL</span><span>MySQL Workbench</span><span>XAMPP</span></div>
+            <h3 class="project-title">Flight Delay Tracker — SQL</h3>
+            <p class="project-desc">A relational database system in MySQL Workbench to track and analyze flight delay patterns across multiple airlines and airports.</p>
           </div>
         </div>
 
-
-              <div class="project-card reveal-up" data-cat="designs" style="--delay:0.2s">
+        <div class="project-card reveal-up" data-cat="designs" style="--delay:0.3s">
           <div class="project-img">
             <div class="project-img-placeholder" style="background:var(--grad-3)"><i class="fas fa-palette"></i></div>
             <div class="project-overlay">
-            <a href="my designs.pdf" class="project-link" title="Live Demo" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i></a>
+              <a href="my designs.pdf" class="project-link" title="View Designs" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i></a>
             </div>
           </div>
           <div class="project-info">
-            <div class="project-tags"><span>canva</span><span>photoshop</span><span>figma</span></div>
-            <h3 class="project-title">Poster desgins </h3>
-            <p class="project-desc">Designed creative posters for college-level and department events using Canva, showcasing design creativity, visual communication, and event branding skills.</p>
+            <div class="project-tags"><span>Canva</span><span>Photoshop</span><span>Figma</span></div>
+            <h3 class="project-title">Poster Designs</h3>
+            <p class="project-desc">Creative posters for college-level and department events, showcasing visual communication and event branding skills.</p>
           </div>
         </div>
 
+      </div>
     </div>
   </section>
 
@@ -417,7 +384,7 @@
   <section class="section section-alt" id="sports">
     <div class="container">
       <div class="section-header reveal-up">
-        <span class="section-tag">06 — Sports</span>
+        <span class="section-tag">Sports</span>
         <h2 class="section-title">Beyond <span class="accent-text">Code</span></h2>
       </div>
       <p class="sports-intro reveal-up">Sports have shaped my discipline, teamwork, and resilience — values I carry into every project I build.</p>
@@ -426,47 +393,48 @@
         <div class="sport-card reveal-up" style="--delay:0s">
           <div class="sport-icon"><i class="fas fa-baseball-bat-ball"></i></div>
           <h3 class="sport-name">Cricket</h3>
-          <p class="sport-role">Average player</p>
-          <p class="sport-desc">Participated tornment matches and play for physical activities</p>
+          <p class="sport-role">Average Player</p>
+          <p class="sport-desc">Participates in tournament matches and plays regularly for fitness and team spirit.</p>
+          <div class="sport-badges"><span>School Level</span></div>
         </div>
 
         <div class="sport-card reveal-up" style="--delay:0.1s">
           <div class="sport-icon"><i class="fas fa-futbol"></i></div>
           <h3 class="sport-name">Football</h3>
-          <p class="sport-role">GOAL KEEPAR</p>
-          <p class="sport-desc">Active player in school level football games. Participated in zonal level matches also.</p>
+          <p class="sport-role">Goalkeeper</p>
+          <p class="sport-desc">Active player in school-level football games, with participation in zonal-level matches.</p>
           <div class="sport-badges"><span>Zonal Level</span></div>
         </div>
 
         <div class="sport-card reveal-up" style="--delay:0.2s">
           <div class="sport-icon"><i class="fas fa-table-tennis-paddle-ball"></i></div>
-          <h3 class="sport-name">Batmition</h3>
+          <h3 class="sport-name">Badminton</h3>
           <p class="sport-role">Singles Player</p>
-          <p class="sport-desc">participated in intra-college championships. Regularly practices to improve speed and accuracy.</p>
-          <div class="sport-badges"><span>runner up</span></div>
+          <p class="sport-desc">Participated in intra-college championships; practices regularly to improve speed and accuracy.</p>
+          <div class="sport-badges"><span>Runner Up</span></div>
         </div>
 
-        <div class="sport-card reveal-up" style="--delay:0.4s">
+        <div class="sport-card reveal-up" style="--delay:0.3s">
           <div class="sport-icon"><i class="fas fa-chess"></i></div>
           <h3 class="sport-name">Chess</h3>
           <p class="sport-role">Strategic Player</p>
           <p class="sport-desc">Participates in college chess-club tournaments regularly.</p>
-          <div class="sport-badges"><span>average level</span><span>medals</span></div>
+          <div class="sport-badges"><span>Club Level</span><span>Medals</span></div>
         </div>
 
-         <div class="sport-card reveal-up" style="--delay:0.4s">
+        <div class="sport-card reveal-up" style="--delay:0.4s">
           <div class="sport-icon"><i class="fas fa-ring"></i></div>
           <h3 class="sport-name">Tennikoit</h3>
-          <p class="sport-role">focusfull player</p>
-          <p class="sport-desc">Participates in school level and zonal level tournaments.</p>
-          <div class="sport-badges"><span>2+ year experience</span><span>won medals</span></div>
+          <p class="sport-role">Focused Player</p>
+          <p class="sport-desc">Participates in school-level and zonal-level tournaments.</p>
+          <div class="sport-badges"><span>2+ Years</span><span>Medals</span></div>
         </div>
 
         <div class="sport-card reveal-up" style="--delay:0.5s">
           <div class="sport-icon"><i class="fas fa-dumbbell"></i></div>
           <h3 class="sport-name">Fitness &amp; Gym</h3>
           <p class="sport-role">Consistent Athlete</p>
-          <p class="sport-desc">Committed to daily fitness routines. Certified in basic strength training and nutrition fundamentals.</p>
+          <p class="sport-desc">Committed to daily fitness routines; certified in basic strength training and nutrition fundamentals.</p>
           <div class="sport-badges"><span>2 Years Consistent</span></div>
         </div>
 
@@ -475,26 +443,10 @@
   </section>
 
   <!-- ═══════════════ CONTACT ═══════════════ -->
-  <!--
-    ╔══════════════════════════════════════════════════════════════╗
-    ║  EMAIL SETUP (EmailJS — free, no backend required)          ║
-    ║                                                             ║
-    ║  1. Go to https://www.emailjs.com  and create a free acct  ║
-    ║  2. Add an Email Service (Gmail / Outlook etc.)            ║
-    ║  3. Create an Email Template — use these variables:        ║
-    ║       {{from_name}}  {{from_email}}                        ║
-    ║       {{subject}}    {{message}}                           ║
-    ║  4. In script.js find the EMAILJS CONFIG block and fill:   ║
-    ║       YOUR_PUBLIC_KEY   → Account → API Keys               ║
-    ║       YOUR_SERVICE_ID   → Email Services → Service ID      ║
-    ║       YOUR_TEMPLATE_ID  → Email Templates → Template ID    ║
-    ║  5. Change the TO_EMAIL below to your real inbox address   ║
-    ╚══════════════════════════════════════════════════════════════╝
-  -->
   <section class="section" id="contact">
     <div class="container">
       <div class="section-header reveal-up">
-        <span class="section-tag">07 — Contact</span>
+        <span class="section-tag">Contact</span>
         <h2 class="section-title">Let's <span class="accent-text">Connect</span></h2>
       </div>
       <div class="contact-wrapper">
@@ -507,21 +459,21 @@
               <div class="contact-item-icon"><i class="fas fa-envelope"></i></div>
               <div>
                 <p class="contact-item-label">Email</p>
-                <a href="mailto:your@email.com" class="contact-item-val">rohithmurugan08062006@gmail.com</a>
+                <a href="mailto:rohithmurugan08062006@gmail.com" class="contact-item-val">rohithmurugan08062006@gmail.com</a>
               </div>
             </div>
             <div class="contact-item">
               <div class="contact-item-icon"><i class="fas fa-phone-alt"></i></div>
               <div>
                 <p class="contact-item-label">Phone</p>
-                <a href="tel:+910000000000" class="contact-item-val">+91 9342159506</a>
+                <a href="tel:+919342159506" class="contact-item-val">+91 9342159506</a>
               </div>
             </div>
             <div class="contact-item">
               <div class="contact-item-icon"><i class="fas fa-map-marker-alt"></i></div>
               <div>
                 <p class="contact-item-label">Location</p>
-                <span class="contact-item-val">Chennai,India</span>
+                <span class="contact-item-val">Chennai, India</span>
               </div>
             </div>
             <div class="contact-item">
@@ -539,12 +491,94 @@
           </div>
         </div>
 
+        <!-- Form side -->
+<div class="contact-form-wrap reveal-right">
+  <form id="contact-form" novalidate>
+
+    <div class="form-row">
+
+      <div class="form-group">
+        <label for="fname">Name <span class="req">*</span></label>
+        <input
+          type="text"
+          id="fname"
+          name="from_name"
+          placeholder="Your full name"
+          required
+        >
+        <span class="field-err" id="err-fname"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="femail">Email <span class="req">*</span></label>
+        <input
+          type="email"
+          id="femail"
+          name="from_email"
+          placeholder="you@example.com"
+          required
+        >
+        <span class="field-err" id="err-femail"></span>
+      </div>
+
+    </div>
+
+    <div class="form-group">
+      <label for="fsubject">Subject <span class="req">*</span></label>
+      <input
+        type="text"
+        id="fsubject"
+        name="subject"
+        placeholder="What's this about?"
+        required
+      >
+      <span class="field-err" id="err-fsubject"></span>
+    </div>
+
+    <div class="form-group">
+      <label for="fmessage">Message <span class="req">*</span></label>
+      <textarea
+        id="fmessage"
+        name="message"
+        rows="5"
+        placeholder="Tell me a bit more..."
+        required
+      ></textarea>
+      <span class="field-err" id="err-fmessage"></span>
+    </div>
+
+    <button
+      type="submit"
+      class="btn btn-primary btn-full"
+      id="submit-btn"
+    >
+      <span class="btn-text">
+        <i class="fas fa-paper-plane"></i> Send Message
+      </span>
+
+      <span class="btn-loading" hidden>
+        <i class="fas fa-spinner fa-spin"></i> Sending...
+      </span>
+    </button>
+
+    <div class="form-success" id="form-success" hidden>
+      <i class="fas fa-check-circle"></i>
+      Message sent! I'll get back to you soon.
+    </div>
+
+    <div class="form-error-msg" id="form-error-msg" hidden>
+      <i class="fas fa-triangle-exclamation"></i>
+      Something went wrong. Please try again or email me directly.
+    </div>
+
+  </form>
+</div>
 
   <!-- ═══════════════ FOOTER ═══════════════ -->
   <footer class="footer">
     <div class="footer-inner">
       <p class="footer-logo"><span class="logo-bracket">&lt;</span>mR<span class="logo-bracket">/&gt;</span></p>
-      <p class="footer-copy">Designed & Developed by <span class="accent-text">Rohith M</span> &copy; <span id="year">2026</span></p>
+      <p class="footer-copy">Designed &amp; Developed by <span class="accent-text">Rohith M</span> &copy; <span id="year">2026</span></p>
       <div class="footer-links">
         <a href="#hero">Home</a>
         <a href="#about">About</a>
