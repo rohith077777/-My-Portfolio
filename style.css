@@ -307,34 +307,254 @@ input,textarea{font-family:inherit}
   border:1px solid var(--border-accent);color:var(--accent);padding:.32rem .9rem;
   border-radius:50px;font-size:.76rem;font-weight:600;font-family:var(--font-mono);
 }
-
 /* ── CERTIFICATES ── */
-.cert-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem}
-.cert-card{
-  background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);
-  padding:2.1rem;backdrop-filter:blur(20px);position:relative;overflow:hidden;
-  transition:var(--tr);
-}
-.cert-card::before{
-  content:'';position:absolute;inset:0;border-radius:var(--radius);
-  background:linear-gradient(135deg,rgba(201,160,92,.06),transparent);
-  opacity:0;transition:var(--tr);
-}
-.cert-card:hover{border-color:var(--border-accent);transform:translateY(-8px);box-shadow:0 22px 44px rgba(0,0,0,.4),0 0 0 1px rgba(201,160,92,.1)}
-.cert-card:hover::before{opacity:1}
-.cert-ribbon{
-  position:absolute;top:0;right:0;background:linear-gradient(135deg,var(--accent-soft),var(--accent));
-  color:#181103;font-size:.63rem;font-weight:700;padding:.4rem .9rem;
-  border-radius:0 var(--radius) 0 var(--radius-sm);letter-spacing:1px;text-transform:uppercase;
-}
-.cert-logo{font-size:2.3rem;color:var(--accent);margin-bottom:1.1rem;display:block}
-.cert-name{font-family:var(--font-display);font-size:1.08rem;font-weight:600;margin-bottom:.45rem}
-.cert-issuer{font-size:.84rem;color:var(--text-secondary);margin-bottom:.55rem}
-.cert-date{font-family:var(--font-mono);font-size:.73rem;color:var(--text-muted);margin-bottom:1.1rem}
-.cert-date i{color:var(--accent-2);margin-right:.4rem}
-.cert-link{font-size:.82rem;color:var(--accent-2);font-weight:500;display:inline-flex;align-items:center;gap:.4rem;transition:var(--tr)}
-.cert-link:hover{color:var(--accent);gap:.65rem}
 
+.cert-grid {
+  display: grid;
+  
+  /* 3 certificates in the first row */
+  grid-template-columns: repeat(3, 1fr);
+  
+  gap: 1.5rem;
+  
+  /* Keeps the 4th certificate in row 2 */
+  align-items: start;
+}
+
+
+/* ── CERTIFICATE CARD ── */
+
+.cert-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+
+  padding: 1.5rem;
+
+  backdrop-filter: blur(20px);
+
+  position: relative;
+  overflow: hidden;
+
+  transition: var(--tr);
+
+  /* SAME SIZE FOR EVERY CARD */
+  height: 230px;
+  min-height: 230px;
+
+  box-sizing: border-box;
+
+  /* Keeps content organized */
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* Decorative background */
+
+.cert-card::before {
+  content: '';
+
+  position: absolute;
+  inset: 0;
+
+  border-radius: var(--radius);
+
+  background: linear-gradient(
+    135deg,
+    rgba(201,160,92,.06),
+    transparent
+  );
+
+  opacity: 0;
+
+  transition: var(--tr);
+
+  /* Prevents this layer from blocking clicks */
+  pointer-events: none;
+}
+
+
+/* Hover */
+
+.cert-card:hover {
+  border-color: var(--border-accent);
+
+  transform: translateY(-8px);
+
+  box-shadow:
+    0 22px 44px rgba(0,0,0,.4),
+    0 0 0 1px rgba(201,160,92,.1);
+}
+
+.cert-card:hover::before {
+  opacity: 1;
+}
+
+
+/* ── VERIFIED RIBBON ── */
+
+.cert-ribbon {
+  position: absolute;
+
+  top: 0;
+  right: 0;
+
+  background: linear-gradient(
+    135deg,
+    var(--accent-soft),
+    var(--accent)
+  );
+
+  color: #181103;
+
+  font-size: .63rem;
+  font-weight: 700;
+
+  padding: .4rem .9rem;
+
+  border-radius:
+    0 var(--radius)
+    0 var(--radius-sm);
+
+  letter-spacing: 1px;
+
+  text-transform: uppercase;
+
+  z-index: 2;
+}
+
+
+/* ── CERTIFICATE ICON ── */
+
+.cert-logo {
+  font-size: 2rem;
+
+  color: var(--accent);
+
+  margin-bottom: .8rem;
+
+  display: block;
+}
+
+
+/* ── CERTIFICATE NAME ── */
+
+.cert-name {
+  font-family: var(--font-display);
+
+  font-size: 1.05rem;
+
+  font-weight: 600;
+
+  margin-bottom: .4rem;
+
+  /* Long names won't change card size */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+/* ── ISSUER ── */
+
+.cert-issuer {
+  font-size: .82rem;
+
+  color: var(--text-secondary);
+
+  margin-bottom: .45rem;
+
+  /* Keep issuer in one line */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+/* ── DATE ── */
+
+.cert-date {
+  font-family: var(--font-mono);
+
+  font-size: .73rem;
+
+  color: var(--text-muted);
+
+  margin-bottom: 0;
+
+  /* Never allow date to create extra height */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cert-date i {
+  color: var(--accent-2);
+
+  margin-right: .4rem;
+}
+
+
+/* ── VIEW CERTIFICATE ── */
+
+.cert-link {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: .4rem;
+
+  font-size: .82rem;
+
+  color: var(--accent-2);
+
+  font-weight: 500;
+
+  /* Push link to bottom of every card */
+  margin-top: auto;
+
+  position: relative;
+
+  z-index: 5;
+
+  transition: var(--tr);
+}
+
+.cert-link:hover {
+  color: var(--accent);
+
+  gap: .65rem;
+}
+
+
+/* ── CERTIFICATE RESPONSIVE ── */
+
+/* Tablet */
+
+@media (max-width: 900px) {
+
+  .cert-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+  .cert-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cert-card {
+    height: 220px;
+    min-height: 220px;
+  }
+
+}
 /* ── SKILLS ── */
 .skills-wrapper{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem}
 .skills-cat-title{font-family:var(--font-display);font-size:1.1rem;font-weight:600;margin-bottom:1.6rem;display:flex;align-items:center;gap:.65rem}

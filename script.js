@@ -9,7 +9,7 @@
 const EMAILJS_PUBLIC_KEY  = 'CI5FEcqhXBl8Cq3L8';
 const EMAILJS_SERVICE_ID  = 'service_sds9caq';
 const EMAILJS_TEMPLATE_ID = 'template_0gsldwt';
-const TO_EMAIL = 'rohithmurugan08062006@gmail.com';  // change to your real email
+const TO_EMAIL = 'rohith08062006@gmail.com';  // change to your real email
 
 document.addEventListener('DOMContentLoaded', () => {
 
