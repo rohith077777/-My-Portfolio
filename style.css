@@ -1,9 +1,4 @@
-/* ============================================================
-   PORTFOLIO — style.css
-   Design: quiet-luxury editorial. Ink-black canvas, aged
-   champagne gold + deep pine accents, Fraunces display type,
-   a rotating monogram seal as the signature hero element.
-============================================================ */
+
 
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap');
 
@@ -777,4 +772,18 @@ a.contact-item-val:hover{color:var(--accent)}
   .cert-grid{grid-template-columns:1fr}
   .sports-grid{grid-template-columns:1fr}
   .about-info-grid{grid-template-columns:1fr}
+}
+
+/* ── ACCESSIBILITY & MOBILE POLISH ── */
+@media (hover: none), (pointer: coarse) {
+  body, button { cursor: auto; }
+  .cursor, .cursor-follower { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .seal-ring { animation: none !important; }
+}
+
+/* Respect the HTML hidden attribute even when component styles set display:flex. */
+[hidden] {
+  display: none !important;
 }

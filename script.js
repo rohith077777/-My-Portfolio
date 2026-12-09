@@ -1,500 +1,514 @@
+
 /* ============================================================
-   EMAILJS CONFIG — fill these in from your emailjs.com account:
-     PUBLIC_KEY  -> Account -> API Keys
-     SERVICE_ID  -> Email Services -> Service ID
-     TEMPLATE_ID -> Email Templates -> Template ID
-   Until filled in, the contact form will show a friendly error
-   instead of crashing the page.
+   ROHITH M — EMAILJS CONFIGURATION
 ============================================================ */
-const EMAILJS_PUBLIC_KEY  = 'CI5FEcqhXBl8Cq3L8';
-const EMAILJS_SERVICE_ID  = 'service_sds9caq';
+
+const EMAILJS_PUBLIC_KEY = 'rC8_TrYBAyADGwZ5Q';
+
+const EMAILJS_SERVICE_ID = 'service_sds9caq';
+
+// Email sent to Rohith
 const EMAILJS_TEMPLATE_ID = 'template_0gsldwt';
-const TO_EMAIL = 'rohith08062006@gmail.com';  // change to your real email
+
+// Automatic reply sent to visitor
+const EMAILJS_AUTOREPLY_TEMPLATE_ID = 'template_76qcpdm';
+
+const TO_EMAIL = 'rohith08062006@gmail.com';
+
 
 document.addEventListener('DOMContentLoaded', () => {
+  'use strict';
 
-  /* 1. INIT EMAILJS */
-  if (typeof emailjs !== 'undefined' && EMAILJS_PUBLIC_KEY !== 'YOUR_PUBLIC_KEY') {
-    emailjs.init(EMAILJS_PUBLIC_KEY);
-  }
-
-  /* 2. LOADER */
-  const loaderFill = document.getElementById('loader-fill');
-  let pct = 0;
-  const tick = setInterval(() => {
-    pct += Math.random() * 18;
-    if (pct >= 100) {
-      pct = 100;
-      clearInterval(tick);
-      loaderFill.style.width = '100%';
-      setTimeout(() => document.body.classList.add('loaded'), 450);
+  // Initialize EmailJS once. The v4 SDK is loaded in index.html.
+  let emailjsReady = false;
+  try {
+    if (window.emailjs && EMAILJS_PUBLIC_KEY) {
+      window.emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+      emailjsReady = true;
+    } else {
+      console.error('EmailJS SDK did not load. Check the EmailJS script tag and internet connection.');
     }
-    loaderFill.style.width = pct + '%';
-  }, 80);
+  } catch (initError) {
+    console.error('EmailJS initialization failed:', initError);
+  }
 
-  /* 3. CUSTOM CURSOR (desktop only) */
-  const isTouchDevice = window.matchMedia('(hover:none)').matches;
-  if (!isTouchDevice) {
-    const cur = document.getElementById('cursor');
-    const fol = document.getElementById('cursor-follower');
-    let mx = 0, my = 0, fx = 0, fy = 0;
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+  const isTouchDevice = window.matchMedia('(hover: none)').matches;
 
-    document.addEventListener('mousemove', e => {
-      mx = e.clientX; my = e.clientY;
-      cur.style.left = mx + 'px';
-      cur.style.top  = my + 'px';
+  // 1. PAGE LOADER
+  const loader = $('#loader');
+  const loaderFill = $('#loader-fill');
+  if (loader) {
+    let progress = 0;
+    const tick = window.setInterval(() => {
+      progress = Math.min(100, progress + 12 + Math.random() * 16);
+      if (loaderFill) loaderFill.style.width = `${progress}%`;
+      if (progress >= 100) {
+        window.clearInterval(tick);
+        window.setTimeout(() => document.body.classList.add('loaded'), 350);
+      }
+    }, 70);
+    // Never leave the page covered if an animation or timer is interrupted.
+    window.setTimeout(() => document.body.classList.add('loaded'), 2200);
+  }
+
+  // 2. CUSTOM CURSOR (desktop only)
+  const cursor = $('#cursor');
+  const follower = $('#cursor-follower');
+  if (!isTouchDevice && cursor && follower) {
+    let mouseX = 0, mouseY = 0, followX = 0, followY = 0;
+    document.addEventListener('mousemove', event => {
+      mouseX = event.clientX;
+      mouseY = event.clientY;
+      cursor.style.left = `${mouseX}px`;
+      cursor.style.top = `${mouseY}px`;
     });
-    (function animFol() {
-      fx += (mx - fx) * 0.12;
-      fy += (my - fy) * 0.12;
-      fol.style.left = fx + 'px';
-      fol.style.top  = fy + 'px';
-      requestAnimationFrame(animFol);
-    })();
-
-    document.querySelectorAll('a,button,.cert-card,.project-card,.sport-card,.filter-btn,.tech-tag').forEach(el => {
-      el.addEventListener('mouseenter', () => { cur.classList.add('hover'); fol.classList.add('hover'); });
-      el.addEventListener('mouseleave', () => { cur.classList.remove('hover'); fol.classList.remove('hover'); });
+    const animateFollower = () => {
+      followX += (mouseX - followX) * 0.12;
+      followY += (mouseY - followY) * 0.12;
+      follower.style.left = `${followX}px`;
+      follower.style.top = `${followY}px`;
+      requestAnimationFrame(animateFollower);
+    };
+    animateFollower();
+    $$('a, button, .cert-card, .project-card, .sport-card, .filter-btn, .tech-tag').forEach(el => {
+      el.addEventListener('mouseenter', () => { cursor.classList.add('hover'); follower.classList.add('hover'); });
+      el.addEventListener('mouseleave', () => { cursor.classList.remove('hover'); follower.classList.remove('hover'); });
     });
   }
 
-  /* 4. NAVBAR: scroll style + active link */
-  const navbar   = document.getElementById('navbar');
-  const navLinks = document.querySelectorAll('.nav-link');
-  const sections = document.querySelectorAll('section[id]');
-
-  function onScroll() {
-    navbar.classList.toggle('scrolled', window.scrollY > 80);
-
+  // 3. NAVBAR, ACTIVE SECTION AND BACK-TO-TOP
+  const navbar = $('#navbar');
+  const navLinks = $$('.nav-link');
+  const sections = $$('section[id]');
+  const backToTop = $('#back-to-top');
+  const onScroll = () => {
+    if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 80);
     let current = '';
-    sections.forEach(s => {
-      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    sections.forEach(section => {
+      if (window.scrollY >= section.offsetTop - 140) current = section.id;
     });
-    navLinks.forEach(l => {
-      l.classList.toggle('active', l.getAttribute('href') === '#' + current);
-    });
-
-    document.getElementById('back-to-top').classList.toggle('visible', window.scrollY > 400);
-  }
+    navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${current}`));
+    if (backToTop) backToTop.classList.toggle('visible', window.scrollY > 400);
+  };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* 5. HAMBURGER MENU */
-  const hamburger    = document.getElementById('hamburger');
-  const navLinksList = document.getElementById('nav-links');
-
-  hamburger.addEventListener('click', () => {
-    const open = hamburger.classList.toggle('open');
-    navLinksList.classList.toggle('open', open);
-    hamburger.setAttribute('aria-expanded', open);
-  });
-  navLinksList.querySelectorAll('.nav-link').forEach(l => {
-    l.addEventListener('click', () => {
-      hamburger.classList.remove('open');
-      navLinksList.classList.remove('open');
-      hamburger.setAttribute('aria-expanded', 'false');
-    });
-  });
-
-  /* 6. TYPED TEXT */
-  const typedEl = document.getElementById('typed');
-  const words   = ['Full Stack Developer','UI/UX Enthusiast','Problem Solver','Open Source Contributor','Tech Explorer'];
-  let wi = 0, ci = 0, deleting = false, delay = 80;
-
-  function type() {
-    const word = words[wi];
-    typedEl.textContent = deleting ? word.slice(0, ci - 1) : word.slice(0, ci + 1);
-    deleting ? ci-- : ci++;
-
-    if (!deleting && ci === word.length) { deleting = true; delay = 2200; }
-    else if (deleting && ci === 0)       { deleting = false; wi = (wi + 1) % words.length; delay = 400; }
-    else delay = deleting ? 45 : 80 + Math.random() * 40;
-
-    setTimeout(type, delay);
+  if (backToTop) {
+    backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
   }
-  setTimeout(type, 2000);
 
-  /* 7. SCROLL REVEAL */
-  const ro = new IntersectionObserver(entries => {
-    entries.forEach(({ target, isIntersecting }) => {
-      if (!isIntersecting) return;
-      const d = parseFloat(getComputedStyle(target).getPropertyValue('--delay')) || 0;
-      setTimeout(() => target.classList.add('visible'), d * 1000);
-      ro.unobserve(target);
+  // 4. MOBILE NAVIGATION
+  const hamburger = $('#hamburger');
+  const navList = $('#nav-links');
+  if (hamburger && navList) {
+    hamburger.setAttribute('aria-expanded', 'false');
+    hamburger.addEventListener('click', () => {
+      const isOpen = hamburger.classList.toggle('open');
+      navList.classList.toggle('open', isOpen);
+      hamburger.setAttribute('aria-expanded', String(isOpen));
     });
-  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+    $$('.nav-link', navList).forEach(link => link.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      navList.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+    }));
+  }
 
-  document.querySelectorAll('.reveal-up,.reveal-left,.reveal-right').forEach(el => ro.observe(el));
+  // 5. TYPING ANIMATION
+  const typedElement = $('#typed');
+  if (typedElement) {
+    const words = ['Full Stack Developer', 'UI/UX Enthusiast', 'Problem Solver', 'Open Source Contributor', 'Tech Explorer'];
+    let wordIndex = 0, charIndex = 0, deleting = false;
+    const type = () => {
+      const word = words[wordIndex];
+      typedElement.textContent = deleting ? word.slice(0, charIndex - 1) : word.slice(0, charIndex + 1);
+      charIndex += deleting ? -1 : 1;
+      let delay = deleting ? 45 : 85;
+      if (!deleting && charIndex === word.length) { deleting = true; delay = 1800; }
+      else if (deleting && charIndex === 0) { deleting = false; wordIndex = (wordIndex + 1) % words.length; delay = 350; }
+      window.setTimeout(type, delay);
+    };
+    window.setTimeout(type, 900);
+  }
 
-  /* 8. SKILL BARS */
-  const so = new IntersectionObserver(entries => {
-    entries.forEach(({ target, isIntersecting }) => {
-      if (!isIntersecting) return;
-      target.style.width = target.dataset.width + '%';
-      so.unobserve(target);
-    });
-  }, { threshold: 0.3 });
-  document.querySelectorAll('.skill-bar-fill').forEach(el => so.observe(el));
-
-  /* 9. PROJECT FILTER */
-  const filterBtns   = document.querySelectorAll('.filter-btn');
-  const projectCards = document.querySelectorAll('.project-card');
-
-  filterBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      filterBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const f = btn.dataset.filter;
-
-      projectCards.forEach(card => {
-        const show = f === 'all' || card.dataset.cat === f;
-        card.classList.toggle('hidden', !show);
-        if (show) {
-          card.style.animation = 'none';
-          void card.offsetWidth;
-          card.style.animation = 'filterReveal .4s ease forwards';
-        }
+  // 6. SCROLL REVEAL
+  if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const delay = parseFloat(getComputedStyle(entry.target).getPropertyValue('--delay')) || 0;
+        window.setTimeout(() => entry.target.classList.add('visible'), delay * 1000);
+        revealObserver.unobserve(entry.target);
       });
-    });
-  });
+    }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+    $$('.reveal-up, .reveal-left, .reveal-right').forEach(el => revealObserver.observe(el));
 
-  /* 10. RESUME DOWNLOAD */
-  const resumeBtn = document.getElementById('resume-btn');
-  if (resumeBtn) {
-    resumeBtn.addEventListener('click', e => {
-      if (location.protocol.startsWith('http')) {
-        fetch('resume.pdf', { method: 'HEAD' })
-          .then(res => {
-            if (!res.ok) {
-              e.preventDefault();
-              showToast('resume.pdf not found - place your PDF in the same folder as index.html', 'warn');
-            }
-          })
-          .catch(() => {});
+    const skillObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.style.width = `${entry.target.dataset.width || 0}%`;
+        skillObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.25 });
+    $$('.skill-bar-fill').forEach(el => skillObserver.observe(el));
+  } else {
+    $$('.reveal-up, .reveal-left, .reveal-right').forEach(el => el.classList.add('visible'));
+    $$('.skill-bar-fill').forEach(el => { el.style.width = `${el.dataset.width || 0}%`; });
+  }
+
+  // 7. PROJECT FILTER
+  const filterButtons = $$('.filter-btn');
+  const projectCards = $$('.project-card');
+  filterButtons.forEach(button => button.addEventListener('click', () => {
+    filterButtons.forEach(item => item.classList.toggle('active', item === button));
+    const filter = button.dataset.filter || 'all';
+    projectCards.forEach(card => {
+      const visible = filter === 'all' || card.dataset.cat === filter;
+      card.classList.toggle('hidden', !visible);
+      if (visible) {
+        card.style.animation = 'none';
+        void card.offsetWidth;
+        card.style.animation = 'filterReveal .4s ease forwards';
       }
     });
-  }
+  }));
 
-  /* 11. CONTACT FORM WITH EMAILJS */
+ 
+/* ============================================================
+   8. CONTACT FORM — EMAILJS + AUTOMATIC REPLY
+============================================================ */
 
-const form      = document.getElementById('contact-form');
-const submitBtn = document.getElementById('submit-btn');
-const btnText   = submitBtn.querySelector('.btn-text');
-const btnLoad   = submitBtn.querySelector('.btn-loading');
-const successEl = document.getElementById('form-success');
-const errorEl   = document.getElementById('form-error-msg');
+const form = $('#contact-form');
+const submitButton = $('#submit-btn');
+const successMessage = $('#form-success');
+const errorMessage = $('#form-error-msg');
+
+if (form && submitButton) {
+
+    const buttonText = $('.btn-text', submitButton);
+    const buttonLoading = $('.btn-loading', submitButton);
+
+    const fieldRules = {
+        fname: value =>
+            value.trim().length >= 2
+                ? ''
+                : 'Please enter your full name.',
+
+        femail: value =>
+            /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim())
+                ? ''
+                : 'Please enter a valid email address.',
+
+        fsubject: value =>
+            value.trim().length >= 3
+                ? ''
+                : 'Please enter a subject.',
+
+        fmessage: value =>
+            value.trim().length >= 10
+                ? ''
+                : 'Please enter a message (at least 10 characters).'
+    };
+
+    const showMessage = (element, visible) => {
+        if (element) {
+            element.hidden = !visible;
+        }
+    };
+
+    // Validate individual fields
+    const validateField = id => {
+
+        const input = document.getElementById(id);
+        const error = document.getElementById(`err-${id}`);
+
+        if (!input) return false;
+
+        const message = fieldRules[id](input.value);
+
+        if (error) error.textContent = message;
+
+        input.setAttribute('aria-invalid', String(Boolean(message)));
+
+        input.style.borderColor = message ? '#e08a7d' : '';
+
+        return !message;
+    };
+
+    // Validate while typing and leaving fields
+    Object.keys(fieldRules).forEach(id => {
+
+        const field = document.getElementById(id);
+
+        if (field) {
+
+            field.addEventListener('blur', () => validateField(id));
+
+            field.addEventListener('input', () => {
+
+                if (field.getAttribute('aria-invalid') === 'true') {
+                    validateField(id);
+                }
+
+            });
+        }
+    });
+
+    // Form submission
+    form.addEventListener('submit', async event => {
+
+        event.preventDefault();
+
+        showMessage(successMessage, false);
+        showMessage(errorMessage, false);
+
+        // Validate all fields
+        const isValid = Object.keys(fieldRules)
+            .map(validateField)
+            .every(Boolean);
+
+        if (!isValid) {
+
+            const firstInvalid = form.querySelector('[aria-invalid="true"]');
+
+            if (firstInvalid) firstInvalid.focus();
+
+            return;
+        }
+
+        // Check EmailJS
+        if (!window.emailjs || !emailjsReady) {
+
+            console.error('EmailJS is not initialized.');
+
+            if (errorMessage) {
+                errorMessage.textContent =
+                    'Email service unavailable. Please try again later.';
+            }
+
+            showMessage(errorMessage, true);
+
+            return;
+        }
+
+        // Loading state
+        submitButton.disabled = true;
+
+        if (buttonText) buttonText.hidden = true;
+
+        if (buttonLoading) buttonLoading.hidden = false;
+
+        // Get form data
+        const fromName = $('#fname', form).value.trim();
+
+        const fromEmail = $('#femail', form).value.trim();
+
+        const subject = $('#fsubject', form).value.trim();
+
+        const message = $('#fmessage', form).value.trim();
+
+        // Common parameters for both templates
+        const templateParams = {
+
+            from_name: fromName,
+
+            from_email: fromEmail,
+
+            subject: subject,
+
+            message: message,
+
+            to_email: TO_EMAIL,
+
+            reply_to: fromEmail
+
+        };
+
+        try {
+
+            /* =========================================
+               EMAIL 1: SEND MESSAGE TO ROHITH
+            ========================================= */
+
+            const ownerResponse = await window.emailjs.send(
+
+                EMAILJS_SERVICE_ID,
+
+                EMAILJS_TEMPLATE_ID,
+
+                templateParams
+
+            );
+
+            console.log('Owner email sent:', ownerResponse);
 
 
-/* -------------------------------
-   FORM VALIDATION
--------------------------------- */
+            /* =========================================
+               EMAIL 2: AUTOMATIC REPLY TO VISITOR
+            ========================================= */
 
-const validators = {
-  fname: v =>
-    v.trim().length >= 2
-      ? ''
-      : 'Please enter your full name.',
+            const autoReplyParams = {
 
-  femail: v =>
-    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())
-      ? ''
-      : 'Please enter a valid email.',
+                from_name: fromName,
 
-  fsubject: v =>
-    v.trim().length >= 3
-      ? ''
-      : 'Please enter a subject.',
+                from_email: fromEmail,
 
-  fmessage: v =>
-    v.trim().length >= 10
-      ? ''
-      : 'Message must be at least 10 characters.'
-};
+                subject: subject,
+
+                message: message,
+
+                to_email: fromEmail,
+
+                reply_to: TO_EMAIL
+
+            };
+
+            const replyResponse = await window.emailjs.send(
+
+                EMAILJS_SERVICE_ID,
+
+                EMAILJS_AUTOREPLY_TEMPLATE_ID,
+
+                autoReplyParams
+
+            );
+
+            console.log('Automatic reply sent:', replyResponse);
 
 
-function validateField(id) {
+            /* =========================================
+               SUCCESS
+            ========================================= */
 
-  const input = document.getElementById(id);
-  const errEl = document.getElementById('err-' + id);
+            form.reset();
 
-  if (!input || !errEl) return true;
+            Object.keys(fieldRules).forEach(id => {
 
-  const msg = validators[id](input.value);
+                const field = document.getElementById(id);
 
-  errEl.textContent = msg;
+                const error = document.getElementById(`err-${id}`);
 
-  input.style.borderColor = msg ? '#e08a7d' : '';
+                if (field) {
 
-  return !msg;
+                    field.style.borderColor = '';
+
+                    field.removeAttribute('aria-invalid');
+
+                }
+
+                if (error) error.textContent = '';
+
+            });
+
+            if (successMessage) {
+
+                successMessage.textContent =
+                    'Your message has been sent successfully! A confirmation email has been sent to you.';
+
+            }
+
+            showMessage(successMessage, true);
+
+            window.setTimeout(() => {
+
+                showMessage(successMessage, false);
+
+            }, 7000);
+
+        } catch (error) {
+
+            console.error('EmailJS ERROR:', {
+
+                status: error && error.status,
+
+                text: error && error.text,
+
+                message: error && error.message,
+
+                error
+
+            });
+
+            if (errorMessage) {
+
+                errorMessage.textContent =
+                    'Something went wrong. Please try again later.';
+
+            }
+
+            showMessage(errorMessage, true);
+
+            window.setTimeout(() => {
+
+                showMessage(errorMessage, false);
+
+            }, 8000);
+
+        } finally {
+
+            // Restore button
+            submitButton.disabled = false;
+
+            if (buttonText) buttonText.hidden = false;
+
+            if (buttonLoading) buttonLoading.hidden = true;
+
+        }
+
+    });
 }
 
-
-/* Validate when leaving each field */
-
-Object.keys(validators).forEach(id => {
-
-  const el = document.getElementById(id);
-
-  if (el) {
-    el.addEventListener('blur', () => {
-      validateField(id);
-    });
-  }
-
-});
-
-
-/* -------------------------------
-   FORM SUBMIT
--------------------------------- */
-
-form.addEventListener('submit', async e => {
-
-  e.preventDefault();
-
-
-  /* Validate all fields */
-
-  const valid = Object.keys(validators)
-    .map(validateField)
-    .every(Boolean);
-
-  if (!valid) return;
-
-
-  /* Show loading */
-
-  btnText.hidden = true;
-  btnLoad.hidden = false;
-
-  submitBtn.disabled = true;
-
-  successEl.hidden = true;
-  errorEl.hidden = true;
-
-
-  /* -------------------------------
-     GET FORM DATA
-  -------------------------------- */
-
-  const fromName =
-    document.getElementById('fname').value.trim();
-
-  const fromEmail =
-    document.getElementById('femail').value.trim();
-
-  const subject =
-    document.getElementById('fsubject').value.trim();
-
-  const message =
-    document.getElementById('fmessage').value.trim();
-
-
-  /* -------------------------------
-     EMAILJS TEMPLATE DATA
-  -------------------------------- */
-
-  const templateParams = {
-
-    from_name: fromName,
-
-    from_email: fromEmail,
-
-    subject: subject,
-
-    message: message,
-
-    to_email: TO_EMAIL,
-
-    reply_to: fromEmail
-
-  };
-
-
-  try {
-
-    /* Check EmailJS */
-
-    if (typeof emailjs === 'undefined') {
-
-      throw new Error(
-        'EmailJS not loaded. Check your EmailJS script tag.'
-      );
-
-    }
-
-
-    /* Check configuration */
-
-    if (
-      EMAILJS_PUBLIC_KEY === 'YOUR_PUBLIC_KEY' ||
-      EMAILJS_SERVICE_ID === 'YOUR_SERVICE_ID' ||
-      EMAILJS_TEMPLATE_ID === 'YOUR_TEMPLATE_ID'
-    ) {
-
-      throw new Error(
-        'EmailJS is not configured correctly.'
-      );
-
-    }
-
-
-    /* Send email */
-
-    await emailjs.send(
-      EMAILJS_SERVICE_ID,
-      EMAILJS_TEMPLATE_ID,
-      templateParams
-    );
-
-
-    /* -------------------------------
-       SUCCESS
-    -------------------------------- */
-
-    btnText.hidden = false;
-    btnLoad.hidden = true;
-
-    submitBtn.disabled = false;
-
-    successEl.hidden = false;
-    successEl.style.display = 'flex';
-
-    form.reset();
-
-
-    /* Clear validation */
-
-    Object.keys(validators).forEach(id => {
-
-      const el = document.getElementById(id);
-
-      if (el) {
-        el.style.borderColor = '';
-      }
-
-      const errEl =
-        document.getElementById('err-' + id);
-
-      if (errEl) {
-        errEl.textContent = '';
-      }
-
-    });
-
-
-    /* Hide success message */
-
-    setTimeout(() => {
-
-      successEl.hidden = true;
-      successEl.style.display = '';
-
-    }, 6000);
-
-
-  } catch (err) {
-
-    /* -------------------------------
-       ERROR
-    -------------------------------- */
-
-    console.error('EmailJS error:', err);
-
-    btnText.hidden = false;
-    btnLoad.hidden = true;
-
-    submitBtn.disabled = false;
-
-    errorEl.hidden = false;
-    errorEl.style.display = 'flex';
-
-
-    setTimeout(() => {
-
-      errorEl.hidden = true;
-      errorEl.style.display = '';
-
-    }, 6000);
-
-  }
-
-});
-  /* 12. BACK TO TOP */
-  document.getElementById('back-to-top').addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-
-  /* 13. FOOTER YEAR */
-  document.getElementById('year').textContent = new Date().getFullYear();
-
-  /* 14. SMOOTH ANCHOR LINKS */
-  document.querySelectorAll('a[href^="#"]').forEach(a => {
-    a.addEventListener('click', e => {
-      const target = document.querySelector(a.getAttribute('href'));
-      if (target) {
-        e.preventDefault();
-        const top = target.getBoundingClientRect().top + scrollY - navbar.offsetHeight;
-        window.scrollTo({ top, behavior: 'smooth' });
-      }
-    });
-  });
-
-  /* 15. ORB PARALLAX */
+  // 9. FOOTER YEAR
+  const year = $('#year');
+  if (year) year.textContent = new Date().getFullYear();
+
+  // 10. SMOOTH INTERNAL LINKS
+  $$('a[href^="#"]').forEach(anchor => anchor.addEventListener('click', event => {
+    const href = anchor.getAttribute('href');
+    if (!href || href === '#') return;
+    const target = document.querySelector(href);
+    if (!target) return;
+    event.preventDefault();
+    const navHeight = navbar ? navbar.offsetHeight : 0;
+    const top = target.getBoundingClientRect().top + window.scrollY - navHeight;
+    window.scrollTo({ top, behavior: 'smooth' });
+  }));
+
+  // 11. HERO ORB PARALLAX
   if (!isTouchDevice) {
-    document.addEventListener('mousemove', e => {
-      const dx = (e.clientX - innerWidth  / 2) / innerWidth;
-      const dy = (e.clientY - innerHeight / 2) / innerHeight;
-      document.querySelectorAll('.orb').forEach((o, i) => {
-        const f = (i + 1) * 18;
-        o.style.transform = `translate(${dx * f}px,${dy * f}px)`;
+    document.addEventListener('mousemove', event => {
+      const dx = (event.clientX - window.innerWidth / 2) / window.innerWidth;
+      const dy = (event.clientY - window.innerHeight / 2) / window.innerHeight;
+      $$('.orb').forEach((orb, index) => {
+        const factor = (index + 1) * 18;
+        orb.style.transform = `translate(${dx * factor}px, ${dy * factor}px)`;
       });
     });
   }
 
-  /* 16. CARD TILT (desktop only) */
+  // 12. CARD TILT (desktop only)
   if (!isTouchDevice) {
-    document.querySelectorAll('.cert-card,.sport-card').forEach(card => {
-      card.addEventListener('mousemove', e => {
-        const r  = card.getBoundingClientRect();
-        const rx = ((e.clientY - r.top)  / r.height - .5) * -10;
-        const ry = ((e.clientX - r.left) / r.width  - .5) *  10;
-        card.style.transform = `perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-8px)`;
+    $$('.cert-card, .sport-card').forEach(card => {
+      card.addEventListener('mousemove', event => {
+        const rect = card.getBoundingClientRect();
+        const rotateX = ((event.clientY - rect.top) / rect.height - 0.5) * -8;
+        const rotateY = ((event.clientX - rect.left) / rect.width - 0.5) * 8;
+        card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
       });
       card.addEventListener('mouseleave', () => { card.style.transform = ''; });
     });
   }
 
-  /* 17. INJECT @keyframes for filter */
+  // 13. FILTER ANIMATION KEYFRAME
   try {
-    const sheet = document.styleSheets[0];
-    sheet.insertRule(`
-      @keyframes filterReveal {
-        from { opacity:0; transform:scale(.92) translateY(20px) }
-        to   { opacity:1; transform:none }
-      }`, sheet.cssRules.length);
-  } catch(_) {}
-
-  /* 18. TOAST HELPER */
-  function showToast(msg, type = 'info') {
-    const t = document.createElement('div');
-    t.textContent = msg;
-    Object.assign(t.style, {
-      position:     'fixed',
-      bottom:       '5rem',
-      left:         '50%',
-      transform:    'translateX(-50%)',
-      background:   type === 'warn' ? '#5c2f1f' : '#1c3a38',
-      color:        '#fff',
-      padding:      '.75rem 1.5rem',
-      borderRadius: '50px',
-      fontSize:     '.85rem',
-      zIndex:       '9999',
-      boxShadow:    '0 4px 20px rgba(0,0,0,.4)',
-      whiteSpace:   'nowrap',
-    });
-    document.body.appendChild(t);
-    setTimeout(() => t.remove(), 5000);
+    if (document.styleSheets.length) {
+      const sheet = document.styleSheets[0];
+      sheet.insertRule('@keyframes filterReveal { from { opacity:0; transform:scale(.96) translateY(12px) } to { opacity:1; transform:none } }', sheet.cssRules.length);
+    }
+  } catch (error) {
+    // Cross-origin stylesheets may reject cssRules access; filtering still works.
   }
 
   console.log('%c Portfolio Ready', 'color:#c9a05c;font-size:14px;font-weight:bold;');
